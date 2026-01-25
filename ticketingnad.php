@@ -146,18 +146,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         
     // GET : liste des demandes
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    
+        $demandes = $database->execute_query("SELECT * FROM demande ORDER BY id DESC")->fetch_all(MYSQLI_ASSOC);
+    
+        $arrayFinal = array(
+            'success'  => true,
+            'demandes' => $demandes,
+        );
+        echo json_encode($arrayFinal);
+         exit(); 
+    }
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-
-    $demandes = $database->execute_query("SELECT * FROM demande ORDER BY id DESC")->fetch_all(MYSQLI_ASSOC);
-
-    $arrayFinal = array(
-        'success'  => true,
-        'demandes' => $demandes,
-    );
-    echo json_encode($arrayFinal);
-     exit(); 
-}
        
         
    
