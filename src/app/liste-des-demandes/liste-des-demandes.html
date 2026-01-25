@@ -3,14 +3,7 @@
   <!-- Titre principal -->
   <h3 class="text-center mb-4">Liste des demandes</h3>
 
-  <!-- Bandeau image + titre -->
-  <div class="position-relative mb-4">
-    <img src="/image-chat.avif" class="img-fluid w-100" alt="Fond demandes">
-    <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
-      <h4>Vos demandes déjà envoyées</h4>
-    </div>
-  </div>
-
+ 
   <!-- Chargement -->
   @if (loading) {
     <div class="alert alert-info">
@@ -34,36 +27,42 @@
 
   <!-- Tableau des demandes -->
   @if (!loading && !error && demandes.length > 0) {
-    <div class="table-responsive">
-      <table class="table table-striped table-hover align-middle shadow-sm">
-        <thead class="table-primary">
-          <tr class="text-center">
-            <th scope="col">N°</th>
-            <th scope="col">Nom</th>
-            <th scope="col">Sujet</th>
-            <th scope="col">E-mail</th>
-            <th scope="col">Commune</th>
-            <th scope="col">Département</th>
-            <th scope="col">Région</th>
-            <th scope="col">Message</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (demande of demandes; track demande.id) {
+    <div class="table-wrapper-with-bg">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle shadow-sm">
+          <thead class="table-primary">
             <tr class="text-center">
-              <td>{{ demande.id }}</td>
-              <td class="text-start">{{ demande.nom }}</td>
-              <td class="text-start">{{ demande.sujet }}</td>
-              <td class="text-start">{{ demande.email }}</td>
-              <td class="text-start">{{ demande.commune }}</td>
-              <td class="text-start">{{ demande.departement }}</td>
-              <td class="text-start">{{ demande.region }}</td>
-              <td class="text-start">{{ demande.message }}</td>
+              <th scope="col">N°</th>
+              <th scope="col">Nom</th>
+              <th scope="col">Sujet</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Commune</th>
+              <th scope="col">Département</th>
+              <th scope="col">Région</th>
+              <th scope="col">Message</th>
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (demande of demandes; track demande.id) {
+              <tr class="text-center">
+                <td>{{ demande.id }}</td>
+                <td class="text-start">{{ demande.nom }}</td>
+                <td class="text-start">{{ demande.sujet }}</td>
+                <td class="text-start">{{ demande.email }}</td>
+                <td class="text-start">{{ demande.commune }}</td>
+                <td class="text-start">{{ demande.departement }}</td>
+                <td class="text-start">{{ demande.region }}</td>
+                <td class="text-start">{{ demande.message }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
   }
-
 </div>
+    
+      
+    
+
+

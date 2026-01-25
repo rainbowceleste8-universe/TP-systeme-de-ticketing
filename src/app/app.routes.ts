@@ -1,14 +1,13 @@
 import { Routes } from '@angular/router';
-import { TicketForm } from './ticket-form/ticket-form';
-import { ListeDesDemandes } from './liste-des-demandes/liste-des-demandes';
+
 
 export const routes: Routes = [
     {
         path: '',
-        component: TicketForm
+        loadComponent: () => import('./ticket-form/ticket-form').then(m => m.TicketForm) 
     },
     {
-        path: 'Mes demandes',
-        component: ListeDesDemandes
+        path: 'ListeDesDemandes',
+        loadComponent: () => import('./liste-des-demandes/liste-des-demandes').then(m => m.ListeDesDemandes)
     }
 ];

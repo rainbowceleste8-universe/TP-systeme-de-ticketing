@@ -11,7 +11,7 @@ export class GeoService {
 constructor(private http: HttpClient) {}
 
 sendEmail(formValues: FormData):Observable<string> {
-return this.http.post('http://exercice-api.loc/ticketing.php', formValues, {
+return this.http.post('http://exercice-api.loc/ticketingnad.php', formValues, {
   headers: { "Authorization": "nAcZyrqUkBTLslarANICZuiOG"},
   responseType: 'text'
   })
@@ -30,7 +30,7 @@ getCommunes(codeDepartement: string): Observable<any[]> {
 }
 
 getDemandes(): Observable<any> {
-  return this.http.get<any>('http://exercice-api.loc/ticketing.php', {
+  return this.http.get<any>('http://exercice-api.loc/ticketingnad.php', {
     headers: { "Authorization": "nAcZyrqUkBTLslarANICZuiOG" }
   });
 }

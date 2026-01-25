@@ -1,0 +1,15 @@
+.ticket-form-wrapper {
+  background-image: url('/image-chat.avif'); // ou ton image de fond
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 3rem 0; // espace haut/bas pour bien voir le fond
+}
+
+/* Carte légèrement transparente pour garder la lisibilité */
+.ticket-form-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}

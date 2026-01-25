@@ -1,18 +1,25 @@
 <header>
-    <nav class="navbar py-2 shadow-lg">
-        <div class="container">
-            <a routerLink="" class="logo">
-                Mon logo
-            </a>
-            <div class="navbar">
-                <a class="nav-link mx-2" routerLink="">
-                    Créer un ticket
-                </a>
-                <a class="nav-link mx-2" routerLink="ListeDesDemandes">
-                    Mes demandes
-                </a>
-               
-            </div>
-        </div>
-    </nav>
+  <nav class="navbar py-2 shadow-lg">
+    <div class="container">
+
+      <!-- Logo -->
+      <a routerLink="" class="logo d-flex align-items-center">
+        <img
+          src="/image-chat.avif"
+          alt="Logo"
+          style="height: 40px;"
+        />
+      </a>
+
+      <!-- Liens -->
+      <div class="navbar">
+        <a class="nav-link mx-2" routerLink="">
+          Créer un ticket
+        </a>
+        <a class="nav-link mx-2" routerLink="ListeDesDemandes">
+          Mes demandes
+        </a>
+      </div>
+    </div>
+  </nav>
 </header>

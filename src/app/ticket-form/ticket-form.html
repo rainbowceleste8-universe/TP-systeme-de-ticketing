@@ -1,92 +1,95 @@
-<div class="container card py-2">
-    <form [formGroup]="formulaire" (ngSubmit)="onSubmit()" class="text-start" id="formulaire">
-        <h3 class="text-uppercase text-center p-2 mb-4 mt-5">Envoyer-nous un message</h3>
-       <div class="row">
-
-            <!-- Nom -->
-            <div class="form-group col-6 p-4">
-               <label class="form-label">Nom</label>
-                <input type="text" class="form-control" formControlName="nom" placeholder="Votre nom" required/>
-                    @if (formulaire.get('nom')?.invalid && formulaire.get('nom')?.touched) {
-                        <div class="text-danger">Nom obligatoire, min 3 caractères</div>
-                    }
-            </div>
-
-             <!-- Email -->
-            <div class="form-group col-6 p-4">
-               <label class="form-label">Email</label>
-                <input type="email" class="form-control" formControlName="email" placeholder="Votre email" required/>
-                    @if (formulaire.get('email')?.invalid && formulaire.get('email')?.touched) {
-                        <div class="text-danger">Email obligatoire et valide</div>
-                    }
-            </div>
-                    
-             <!-- Région -->
-            <div class="form-group col-4 p-4">
-                <label class="form-label">Région</label>
-                <select class="form-select" formControlName="region">
-                    <option value="">Sélectionner une région</option>
-                     @for (region of regions; track region.code) {
-                    <option [value]="region.code">{{region.nom}}</option>
-                    }
-                </select>
-                @if (formulaire.get('region')?.invalid && formulaire.get('region')?.touched) {
-                    <div class="text-danger">Région obligatoire</div>
-                }   
-            </div>
-
-             <!-- Département -->
-            <div class="form-group col-4 p-4">
-                <label class="form-label">Département</label>
-                <select class="form-select" formControlName="departement">
-                    <option value="">Sélectionner un département</option>
-                     @for (departement of departements; track departement.code) {
-                    <option [value]="departement.code">{{departement.nom}}</option>
-                    }
-                </select>
-                @if (formulaire.get('departement')?.invalid && formulaire.get('departement')?.touched) {
-                <div class="text-danger">Département obligatoire</div>
-                }
-            </div>
-
-            <!-- Commune -->
-            <div class="form-group col-4 p-4">
-                <label class="form-label">Commune</label>
-                <select class="form-select" formControlName="commune">
-                    <option value="">Sélectionner une commune</option>
-                     @for (commune of communes; track commune.code) {
-                    <option [value]="commune.code">{{commune.nom}}</option>
-                    }
-                </select>
-                @if (formulaire.get('commune')?.invalid && formulaire.get('commune')?.touched) {
-                <div class="text-danger">Commune obligatoire</div>
-                }
-            </div>
-
-            <!-- Sujet --> 
-            <div class="col-12 p-4">      
-                <label class="form-label">Sujet</label>
-                <input type="text" class="form-control" formControlName="sujet">
-                    @if (formulaire.get('sujet')?.invalid && formulaire.get('sujet')?.touched) {
-                    <div class="text-danger">Sujet obligatoire</div>
-                    }
-            </div>
-
-            <!-- Message -->       
-           <div class="input-group col-12 p-4">
-                <span class="input-group-text">Message</span>
-                <textarea class="form-control" formControlName="message" aria-label="Message"></textarea>
-                    @if (formulaire.get('message')?.invalid && formulaire.get('message')?.touched) {
-                    <div class="text-danger">Message obligatoire, min 10 caractères</div>
-                    }
-            </div>
+<section class="ticket-form-wrapper">
+    <div class="container card py-3 ticket-form-card">
+        <form [formGroup]="formulaire" (ngSubmit)="onSubmit()" class="text-start" id="formulaire">
+            <h3 class="text-uppercase text-center p-2 mb-4 mt-5">Envoyer-nous un message</h3>
             
-            <div class="p-4 col-12 text-center">
-                <button type="submit" class="btn btn-primary" [disabled]="formulaire.invalid">Envoyer le message</button>
+            <div class="row">
+                <!-- Nom -->
+                <div class="form-group col-6 p-4">
+                <label class="form-label">Nom</label>
+                    <input type="text" class="form-control" formControlName="nom" placeholder="Votre nom" required/>
+                        @if (formulaire.get('nom')?.invalid && formulaire.get('nom')?.touched) {
+                            <div class="text-danger">Nom obligatoire, min 3 caractères</div>
+                        }
+                </div>
+
+                <!-- Email -->
+                <div class="form-group col-6 p-4">
+                <label class="form-label">Email</label>
+                    <input type="email" class="form-control" formControlName="email" placeholder="Votre email" required/>
+                        @if (formulaire.get('email')?.invalid && formulaire.get('email')?.touched) {
+                            <div class="text-danger">Email obligatoire et valide</div>
+                        }
+                </div>
+
+                <!-- Région -->
+                <div class="form-group col-4 p-4">
+                    <label class="form-label">Région</label>
+                    <select class="form-select" formControlName="region">
+                        <option value="">Sélectionner une région</option>
+                        @for (region of regions; track region.code) {
+                        <option [value]="region.code">{{region.nom}}</option>
+                        }
+                    </select>
+                    @if (formulaire.get('region')?.invalid && formulaire.get('region')?.touched) {
+                        <div class="text-danger">Région obligatoire</div>
+                    }   
+                </div>
+                            
+                <!-- Département -->
+                <div class="form-group col-4 p-4">
+                    <label class="form-label">Département</label>
+                    <select class="form-select" formControlName="departement">
+                        <option value="">Sélectionner un département</option>
+                        @for (departement of departements; track departement.code) {
+                        <option [value]="departement.code">{{departement.nom}}</option>
+                        }
+                    </select>
+                    @if (formulaire.get('departement')?.invalid && formulaire.get('departement')?.touched) {
+                    <div class="text-danger">Département obligatoire</div>
+                    }
+                </div>
+
+                <!-- Commune -->
+                <div class="form-group col-4 p-4">
+                    <label class="form-label">Commune</label>
+                    <select class="form-select" formControlName="commune">
+                        <option value="">Sélectionner une commune</option>
+                        @for (commune of communes; track commune.code) {
+                        <option [value]="commune.code">{{commune.nom}}</option>
+                        }
+                    </select>
+                    @if (formulaire.get('commune')?.invalid && formulaire.get('commune')?.touched) {
+                    <div class="text-danger">Commune obligatoire</div>
+                    }
+                </div>
+
+                <!-- Sujet --> 
+                <div class="col-12 p-4">      
+                    <label class="form-label">Sujet</label>
+                    <input type="text" class="form-control" formControlName="sujet">
+                        @if (formulaire.get('sujet')?.invalid && formulaire.get('sujet')?.touched) {
+                        <div class="text-danger">Sujet obligatoire</div>
+                        }
+                </div>
+
+                <!-- Message -->       
+                <div class="input-group col-12 p-4">
+                    <span class="input-group-text">Message</span>
+                    <textarea class="form-control" formControlName="message" aria-label="Message"></textarea>
+                        @if (formulaire.get('message')?.invalid && formulaire.get('message')?.touched) {
+                        <div class="text-danger">Message obligatoire, min 10 caractères</div>
+                        }
+                </div>
+                
+                <div class="p-4 col-12 text-center">
+                    <button type="submit" class="btn btn-primary" [disabled]="formulaire.invalid">Envoyer le message</button>
+                </div>
             </div>
-        </div>
-    </form>
-</div>
+        </form>
+    </div>  
+</section>
+
                 
                     
 
